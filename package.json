@@ -1,0 +1,45 @@
+{
+  "name": "openclaw-launcher",
+  "version": "1.0.0",
+  "description": "OpenClaw 便携启动器",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable",
+    "dist:dir": "electron-builder --win --dir"
+  },
+  "author": {
+    "name": "OpenClaw Master"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "ai.openclaw.launcher",
+    "productName": "OpenClawLauncher",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/qrcode/**/*",
+      "node_modules/dijkstrajs/**/*",
+      "node_modules/pngjs/**/*"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "OpenClawLauncher.exe"
+    }
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

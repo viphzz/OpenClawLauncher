@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:;" />
+  <title>OpenClaw 启动器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>OpenClaw 便携启动器</h1>
+      <ol class="steps" id="stepNav">
+        <li data-step="0">环境检测</li>
+        <li data-step="1">配置模型</li>
+        <li data-step="2">运行</li>
+      </ol>
+    </header>
+
+    <main id="panel">
+      <!-- 步骤 0：环境检测（含解压） -->
+      <section class="step" data-step="0">
+        <h2>环境检测</h2>
+        <ul class="checks">
+          <li id="chk-zip" class="pending">检查 runtime.zip…</li>
+          <li id="chk-runtime" class="pending">检查本机运行环境…</li>
+          <li id="chk-model" class="pending">检查模型配置…</li>
+        </ul>
+        <div class="progress-wrap" id="extractWrap" hidden>
+          <div class="progress-bar"><div id="extractBar"></div></div>
+          <span id="extractText">准备解压运行环境…</span>
+        </div>
+        <p class="hint" id="detectHint"></p>
+      </section>
+
+      <!-- 步骤 1：配置模型 -->
+      <section class="step" data-step="1" hidden>
+        <h2>配置模型</h2>
+        <p class="hint" id="configState"></p>
+        <label for="provider">模型供应商</label>
+        <select id="provider">
+          <option value="">— 请选择供应商 —</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="moonshot">月之暗面 Kimi</option>
+          <option value="qwen">通义千问 Qwen</option>
+          <option value="zhipu">智谱 GLM</option>
+          <option value="hunyuan">腾讯混元</option>
+          <option value="doubao">豆包</option>
+          <option value="claude">Claude</option>
+          <option value="openai">OpenAI</option>
+          <option value="gemini">Gemini</option>
+          <option value="custom">自定义</option>
+        </select>
+        <label for="baseUrl">Base URL</label>
+        <input type="text" id="baseUrl" placeholder="选择供应商后自动填充，可修改" />
+        <label for="model">模型名</label>
+        <input type="text" id="model" placeholder="如 deepseek-chat" />
+        <label for="apiKey">API Key</label>
+        <input type="password" id="apiKey" placeholder="粘贴你的 API Key" />
+        <label class="row"><input type="checkbox" id="showKey" /> 显示密钥</label>
+        <p class="hint" id="providerLink"></p>
+        <p class="hint">提示：中转站 Base URL 通常以 <b>/v1</b> 结尾（如 https://xxx.com/v1）；模型名要填中转站支持的<b>准确 ID</b>（不能有空格，如 claude-opus-4-8）。</p>
+        <div class="row btn-row">
+          <button id="btnSaveKey" class="primary">保存配置</button>
+          <button id="btnTestConn">测试连接</button>
+        </div>
+        <p class="hint" id="saveResult"></p>
+      </section>
+
+      <!-- 步骤 2：运行 + 聊天平台 -->
+      <section class="step" data-step="2" hidden>
+        <h2>运行</h2>
+        <button id="btnLaunch" class="primary">启动 OpenClaw</button>
+        <button id="btnOpenBrowser" hidden>在浏览器打开</button>
+        <pre id="launchLog" class="log"></pre>
+
+        <h2 class="mt">连接聊天平台</h2>
+        <p class="hint">网关启动后，可把 OpenClaw 接入下列平台。连接后即可在对应 App 里和它聊天。</p>
+        <div id="channels"></div>
+      </section>
+    </main>
+
+    <footer>
+      <button id="btnBack">← 上一步</button>
+      <span class="spacer"></span>
+      <a id="btnContact" class="contact-link" href="#" title="联系客服">遇到问题搞不定？点击这里联系客服</a>
+      <button id="btnNext" class="primary">下一步 →</button>
+    </footer>
+  </div>
+
+  <!-- 客服二维码弹窗（item 5） -->
+  <div id="kefuModal" class="modal" hidden>
+    <div class="modal-box">
+      <button id="kefuClose" class="modal-close" title="关闭">×</button>
+      <h3>联系客服</h3>
+      <div id="kefuBody" class="kefu-body"></div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

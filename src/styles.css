@@ -1,0 +1,139 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  background: #f5f6f8;
+  color: #1f2329;
+  user-select: none;
+}
+.app { display: flex; flex-direction: column; height: 100vh; }
+
+header { padding: 20px 28px 0; }
+header h1 { font-size: 20px; font-weight: 600; }
+
+.steps {
+  display: flex; list-style: none; gap: 8px; margin-top: 16px;
+}
+.steps li {
+  flex: 1; text-align: center; padding: 8px 4px; font-size: 13px;
+  color: #8a9099; border-bottom: 3px solid #e3e6ea; transition: all .2s;
+}
+.steps li.active { color: #2b6cff; border-bottom-color: #2b6cff; font-weight: 600; }
+.steps li.done { color: #1aac6e; border-bottom-color: #1aac6e; }
+
+main { flex: 1; padding: 24px 28px; overflow-y: auto; }
+.step h2 { font-size: 16px; margin-bottom: 14px; }
+.hint { color: #6b7280; font-size: 13px; line-height: 1.7; margin: 8px 0; }
+
+.checks { list-style: none; font-size: 14px; line-height: 2.2; }
+.checks li { padding-left: 26px; position: relative; }
+.checks li.ok::before { content: "✓"; color: #1aac6e; position: absolute; left: 4px; font-weight: 700; }
+.checks li.bad::before { content: "✕"; color: #e5484d; position: absolute; left: 4px; font-weight: 700; }
+.checks li.pending::before { content: "…"; color: #8a9099; position: absolute; left: 4px; }
+
+label { display: block; font-size: 13px; margin: 14px 0 6px; color: #374151; }
+label.row { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+input[type=password], input[type=text] {
+  width: 100%; padding: 10px 12px; border: 1px solid #d0d5dd; border-radius: 8px;
+  font-size: 14px; outline: none;
+}
+input:focus { border-color: #2b6cff; }
+
+button {
+  padding: 9px 18px; border: 1px solid #d0d5dd; background: #fff; border-radius: 8px;
+  font-size: 14px; cursor: pointer; transition: all .15s;
+}
+button:hover:not(:disabled) { border-color: #2b6cff; color: #2b6cff; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: #2b6cff; color: #fff; border-color: #2b6cff; margin-top: 16px; }
+button.primary:hover:not(:disabled) { background: #1a5af0; color: #fff; }
+button.danger { background: #e5484d; color: #fff; border-color: #e5484d; }
+button.danger:hover:not(:disabled) { background: #d13c41; color: #fff; }
+
+.btn-row { display: flex; gap: 10px; align-items: center; }
+.btn-row button.primary { margin-top: 16px; }
+#btnTestConn { margin-top: 16px; }
+
+select {
+  width: 100%; padding: 10px 12px; border: 1px solid #d0d5dd; border-radius: 8px;
+  font-size: 14px; outline: none; background: #fff;
+}
+select:focus { border-color: #2b6cff; }
+a { color: #2b6cff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+h2.mt { margin-top: 26px; }
+
+/* 聊天平台卡片 */
+#channels { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.ch-card { border: 1px solid #e3e6ea; border-radius: 10px; padding: 12px 14px; }
+.ch-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 14px; }
+.ch-head a { font-size: 12px; }
+.ch-fields { display: flex; flex-direction: column; gap: 6px; }
+.ch-field { padding: 7px 10px; font-size: 13px; }
+.ch-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.ch-connect { padding: 6px 14px; font-size: 13px; margin: 0; }
+.ch-status { font-size: 12px; }
+.ch-note { margin-top: 6px; font-size: 12px; }
+.ch-qr { margin-top: 10px; text-align: center; }
+.ch-qr img { width: 180px; height: 180px; border: 1px solid #e3e6ea; border-radius: 8px; image-rendering: pixelated; }
+/* 微信二维码图片：清晰可扫 */
+.wx-qr { width: 240px; height: 240px; image-rendering: pixelated; border: 1px solid #e3e6ea; border-radius: 8px; }
+/* 二维码生成时间 / 过期倒计时 */
+.qr-meta { margin-top: 4px; }
+.qr-countdown { color: #b06a00; }
+.qr-meta.expired { color: #e5484d; font-weight: 600; }
+/* 过期后的二维码置灰，提示需重新获取 */
+.qr-expired { filter: grayscale(1) opacity(0.4); }
+/* 微信 ASCII 二维码（回退）：高对比黑白，紧贴行高才能被扫出来 */
+.qr-ascii {
+  display: inline-block; background: #fff; color: #000;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11px; line-height: 11px; letter-spacing: 0; white-space: pre;
+  padding: 12px; border: 1px solid #e3e6ea; border-radius: 8px; margin: 0 auto;
+}
+
+footer {
+  display: flex; align-items: center; gap: 16px; padding: 14px 28px;
+  border-top: 1px solid #e3e6ea; background: #fff;
+}
+footer .spacer { flex: 1; }
+
+/* 联系客服入口（item 5） */
+.contact-link {
+  font-size: 13px; color: #2b6cff; cursor: pointer; white-space: nowrap;
+}
+.contact-link:hover { text-decoration: underline; }
+
+/* 客服二维码弹窗（item 5） */
+.modal {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, .45);
+  display: flex; align-items: center; justify-content: center; z-index: 100;
+}
+/* hidden 属性默认的 display:none 会被上面的 display:flex 盖掉，必须显式复位，
+   否则弹窗一开就显示、且关不掉 */
+.modal[hidden] { display: none; }
+.modal-box {
+  position: relative; background: #fff; border-radius: 12px;
+  padding: 24px 28px; min-width: 280px; max-width: 360px; text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+}
+.modal-box h3 { font-size: 16px; margin-bottom: 14px; }
+.modal-close {
+  position: absolute; top: 8px; right: 10px; border: none; background: none;
+  font-size: 22px; line-height: 1; padding: 2px 8px; color: #8a9099;
+}
+.modal-close:hover { color: #1f2329; }
+.kefu-body .kefu-qr {
+  width: 220px; height: 220px; object-fit: contain;
+  border: 1px solid #e3e6ea; border-radius: 8px;
+}
+
+.progress-wrap { margin: 16px 0; }
+.progress-bar { height: 10px; background: #e3e6ea; border-radius: 6px; overflow: hidden; }
+.progress-bar > div { height: 100%; width: 0; background: #2b6cff; transition: width .2s; }
+#extractText { font-size: 12px; color: #6b7280; display: inline-block; margin-top: 6px; }
+
+.log {
+  margin-top: 14px; background: #1e2127; color: #c8ccd4; font-size: 12px;
+  padding: 12px; border-radius: 8px; height: 200px; overflow-y: auto;
+  white-space: pre-wrap; word-break: break-all; font-family: Consolas, monospace;
+}

@@ -1,0 +1,13 @@
+# 依赖与构建产物
+node_modules/
+dist/
+
+# 日志与系统垃圾
+*.log
+npm-debug.log*
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 密钥（启动器运行时写入 U 盘 data/，不应进仓库）
+.env
